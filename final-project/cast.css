@@ -1,0 +1,21 @@
+/* The speaking animation crops only the new mouth, keeping the body still. */
+.professor-sheet,.portrait-visitor[data-character=professor]{--mouth-left:49.8047%;--mouth-top:20.7031%;--mouth-width:10.1563%;--mouth-height:3.7109%;--mouth-bg-size:2953.8462% 2694.7368%;--mouth-y:22.1095%}
+.classmate-sheet,.portrait-visitor[data-character=classmate]{--mouth-left:53.125%;--mouth-top:23.291%;--mouth-width:11.7188%;--mouth-height:4.1016%;--mouth-bg-size:2560% 2438.0952%;--mouth-y:25.1527%}
+.speaking-mouth{left:var(--mouth-left,42.1875%);top:var(--mouth-top,24.6094%);width:var(--mouth-width,15.625%);height:var(--mouth-height,5.0781%);background-size:var(--mouth-bg-size,1920% 1969.2308%);background-position:var(--mouth-x,49.5957%) var(--mouth-y,25.9259%)}
+.visitor.is-disappointed .ink-sheet{background-position:100% 0!important}.visitor.is-disappointed .speaking-mouth{display:none}
+/* Keep hand-inked outlines crisp, with no artificial white sticker outline. */
+.portrait-window{filter:none}.story-mode .sprite-person{filter:none}
+
+/* A successful attempt smiles, then celebrates once. */
+.visitor[data-expression=happy] .ink-sheet,.portrait-visitor[data-expression=happy] .portrait-sheet{background-position:50% 0!important}
+.player.is-cheering .ink-sheet,.visitor.is-cheering .ink-sheet{background-image:url('./assets/cast-cheer-v20.png')!important;background-size:300% 100%!important;background-position:var(--cheer-frame) 0!important;animation:one-celebration-hop .85s ease-out 1!important}
+.player{--cheer-frame:0%}.visitor .professor-sheet{--cheer-frame:50%}.visitor .classmate-sheet{--cheer-frame:100%}
+.visitor.is-cheering .speaking-mouth{display:none}
+@keyframes one-celebration-hop{0%,100%{translate:0 0}24%{translate:0 -10px}48%{translate:0 0}68%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.player.is-cheering .ink-sheet,.visitor.is-cheering .ink-sheet{animation:none!important}}
+
+/* Opening dialogue uses complete, smaller paper standees. */
+.story-portraits .portrait-window{height:70%;width:auto;aspect-ratio:1/2;bottom:3%;overflow:visible}
+.story-portraits .portrait-owner{left:14%}.story-portraits .portrait-visitor{right:14%}
+.story-portraits .portrait-sheet{inset:0;width:100%;height:100%;aspect-ratio:1/2;background-size:300% 100%;filter:drop-shadow(3px 3px #fff7df99)}
+@media(max-width:700px){.story-portraits .portrait-window{height:66%}.story-portraits .portrait-owner{left:8%}.story-portraits .portrait-visitor{right:8%}}

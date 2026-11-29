@@ -1,0 +1,7 @@
+export function createDialoguePortraits(stage){
+  const layer=document.createElement('div');layer.className='story-portraits';layer.hidden=true;layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="portrait-window portrait-owner"><div class="portrait-sheet"></div></div><div class="portrait-window portrait-visitor"><div class="portrait-sheet"><i class="speaking-mouth"></i></div></div>';stage.append(layer);
+  const owner=layer.querySelector('.portrait-owner'),visitor=layer.querySelector('.portrait-visitor');
+  const worldOwner=stage.querySelector('.player'),worldVisitor=stage.querySelector('.visitor');
+  const observer=new MutationObserver(()=>{owner.dataset.emotion=worldOwner.dataset.emotion;visitor.dataset.speaking=worldVisitor.dataset.speaking;visitor.dataset.expression=worldVisitor.dataset.expression;});observer.observe(worldOwner,{attributes:true,attributeFilter:['data-emotion']});observer.observe(worldVisitor,{attributes:true,attributeFilter:['data-speaking','data-expression']});
+  return{update(s){const closeup=s.active&&['waiting','called','greeting'].includes(s.phase);layer.hidden=!closeup;stage.classList.toggle('story-closeup',closeup);visitor.dataset.character=s.role;visitor.style.setProperty('--mouth-x',s.role==='classmate'?'50.5759%':'49.5957%');visitor.style.setProperty('--portrait-art','url("./assets/'+(s.role==='professor'?'professor-ink-v18.png':'classmate-ink-v18.png')+'")');}};
+}

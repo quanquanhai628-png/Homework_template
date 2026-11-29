@@ -1,0 +1,53 @@
+/* Portrait sprites keep their intrinsic aspect ratio; the frame crops instead of stretching. */
+#campus-name-game .interaction-panel:before{background-size:300% auto!important;background-position:left top!important}
+.name-receiver{left:30%;top:64%;width:20%;height:19%;border-width:3px;background:#fff3b342;box-shadow:inset 0 0 0 4px #37665333;transition:background .15s,box-shadow .15s}
+.room-stage[data-partner=professor] .name-receiver{left:21%;top:57%;width:18%;height:20%}
+.name-receiver.is-near{background:#fff5a598;box-shadow:0 0 0 5px #fff7bd8c,inset 0 0 0 3px #37665355}
+.name-receiver span{position:absolute;bottom:5px;left:50%;width:max-content;max-width:150%;transform:translateX(-50%);font-size:16px;background:#365c4ae8}
+.physical-name-card{z-index:34}.physical-name-card.is-grabbed{transition:none}
+.exchange-progress{display:flex;gap:5px;margin:0 auto;font-size:14px;line-height:1.2;color:#988e77}
+.exchange-progress span{padding:3px 6px;border-bottom:2px solid #cbbd9a;white-space:nowrap}.exchange-progress .done{color:#2d6c55;border-color:#608c66}
+.setup-flow{display:flex;list-style:none;padding:13px 0;margin:14px 0;gap:7px;border-top:1px dashed #bba47b;border-bottom:1px dashed #bba47b;counter-reset:steps;flex-wrap:wrap}
+.setup-flow li{flex:1;counter-increment:steps;font-size:16px;color:#5b6d55;min-width:95px;line-height:1.25}.setup-flow li:before{content:counter(steps);display:inline-grid;place-items:center;width:22px;height:22px;background:#efd17b;border:1px solid #9c7c46;border-radius:50%;margin-right:5px;color:#6f4c2f}.name-setup[data-has-voice=false] .setup-submit{background:#aaa98b;border-color:#98967c;color:#fffdeb;opacity:.7}.name-editor-status{line-height:1.3}
+.score-reveal{position:absolute;z-index:38;right:6%;top:9%;width:clamp(215px,26vw,330px);text-align:center;padding:22px 22px 26px;color:#59402d;background:#fff6d9;border:2px solid #65503a;border-radius:3px 9px 3px 6px;box-shadow:7px 9px #2d241b40;transform:rotate(3deg);isolation:isolate;animation:report-arrive .4s cubic-bezier(.18,.7,.25,1.2) both;pointer-events:none}
+.score-reveal:before{content:'';position:absolute;inset:9px;border:1px dashed #c2a56c;z-index:-1;pointer-events:none}
+.report-pin{position:absolute;top:-14px;left:41%;width:18%;height:25px;transform:rotate(-8deg);background:#c58b5b9e;border:1px solid #92623e66}
+.score-reveal>small{display:block;font-size:20px;color:#7b5e41;border-bottom:1px solid #b49c72;padding-bottom:9px}
+.report-stars{display:flex;justify-content:center;gap:8px;margin:12px 0 1px}.report-stars i{display:block;width:38px;height:38px;color:#d9cdad}.report-stars svg{display:block;width:100%;height:100%;fill:currentColor;stroke:#a38f66;stroke-width:1.5}.report-stars .earned{color:#ecc349}.report-stars .earned:nth-child(2){transform:translateY(-5px)}
+.report-number{line-height:1;display:flex;justify-content:center;align-items:baseline;gap:5px;font-size:25px;color:#386653;margin:7px 0 11px}.report-number b{font-size:clamp(75px,8vw,106px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.07em}
+.report-stamp{display:block;width:max-content;max-width:100%;margin:auto;border:3px double currentColor;border-radius:50%;padding:8px 15px;font-size:24px;line-height:1.15;color:#b44c39;transform:rotate(-9deg) scale(1.3);opacity:0}
+.is-stamped .report-stamp{animation:stamp-land .4s cubic-bezier(.2,.7,.3,1.4) forwards}.report-callout{display:block;font-family:Georgia,serif;font-size:16px;font-weight:700;letter-spacing:.025em;margin-top:16px;color:#9c5437;opacity:0}.is-stamped .report-callout{animation:callout-show .3s .15s forwards}
+.score-reveal p{font-size:16px;margin:10px 0;color:#89735a;line-height:1.25}.report-progress{height:7px;background:#ddd1b0;position:relative;border-radius:4px;margin:13px 0 10px}.report-progress i{display:block;width:var(--score);height:100%;background:#68925a;border-radius:4px;animation:score-grow 1.1s ease-out}.report-progress:after{content:'';position:absolute;left:50%;top:-3px;height:13px;border-left:1.5px solid #796342}.report-progress span{display:block;font-size:13px;position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#846c4c}
+.score-reveal[data-tier=retry] .report-number{color:#a4543f}.score-reveal[data-tier=retry] .report-progress i{background:#c58462}.score-reveal[data-tier=wonder]{background:#fff0b3;box-shadow:0 0 0 6px #f4d5754d,7px 10px #2d241b40}.score-reveal[data-tier=wonder] .report-stamp{color:#bc5437}.score-reveal[data-tier=wonder].is-stamped .report-stars .earned{animation:star-pop .55s ease backwards}.score-reveal[data-tier=wonder].is-stamped .report-stars .earned:nth-child(2){animation-delay:.1s}.score-reveal[data-tier=wonder].is-stamped .report-stars .earned:nth-child(3){animation-delay:.2s}
+@keyframes report-arrive{from{opacity:0;translate:0 -25px;rotate:-7deg}to{opacity:1;translate:0 0;rotate:0deg}}@keyframes stamp-land{to{opacity:1;transform:rotate(-9deg) scale(1)}}@keyframes callout-show{to{opacity:1}}@keyframes score-grow{from{width:0}}@keyframes star-pop{from{scale:.5;opacity:.3}to{scale:1;opacity:1}}
+@media(max-width:700px){.exchange-progress{font-size:12px;gap:2px}.exchange-progress span{padding:2px 3px}.interaction-heading{gap:4px}.score-reveal{top:6%;right:4%;width:215px;padding:17px 18px 23px}.score-reveal>small{font-size:18px}.report-stamp{font-size:21px}.report-stars i{width:30px;height:30px}.report-number b{font-size:76px}.report-callout{font-size:14px}.score-reveal p{font-size:14px}.name-receiver span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.score-reveal,.report-progress i,.is-stamped .report-stamp,.is-stamped .report-callout,.score-reveal .report-stars i{animation:none!important}.is-stamped .report-stamp{opacity:1;transform:rotate(-9deg) scale(1)}.is-stamped .report-callout{opacity:1}}
+@media(min-width:701px){.interaction-panel{max-height:190px}}
+.score-reveal .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.report-sparkles{position:absolute;inset:0;pointer-events:none}.report-sparkles span{position:absolute;left:50%;top:40%;width:19px;height:19px;background:#f6d768;opacity:0;clip-path:polygon(50% 0,62% 35%,100% 40%,72% 65%,80% 100%,50% 80%,17% 100%,25% 63%,0 40%,37% 35%)}
+.score-reveal[data-tier=wonder].is-stamped .report-sparkles span{animation:sparkle-flight 1.2s var(--delay) ease-out both}
+@keyframes sparkle-flight{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(150deg) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.report-sparkles{display:none}}
+@media(max-height:700px){
+ .score-reveal{top:4%;width:230px;padding:15px 18px 18px}
+ .score-reveal>small{font-size:17px;padding-bottom:5px}.report-stars{margin:8px 0 0}.report-stars i{width:27px;height:27px}
+ .report-number{margin:3px 0 8px}.report-number b{font-size:68px}.report-stamp{font-size:20px;padding:6px 10px}.report-callout{margin-top:12px;font-size:14px}.score-reveal p{font-size:14px;margin:8px 0}.report-progress{margin-top:8px}
+}
+
+/* The receiving spot belongs to the desk, with a visible acknowledgement. */
+.room-stage .name-receiver{left:78%;top:57.5%;width:12%;height:9%;border:2px dashed #fff5bf;border-radius:8px;background:#f4d36e40;box-shadow:inset 0 0 0 3px #fff5bf33;transition:background .18s,box-shadow .18s}
+.room-stage[data-partner=professor] .name-receiver{left:24%;top:52%;width:12%;height:9%}
+.room-stage .name-receiver span{bottom:-27px;font-size:15px;padding:4px 9px;max-width:210%;white-space:nowrap;line-height:1.2}
+.room-stage .name-receiver.is-near{background:#ffe58abd;box-shadow:0 0 0 5px #fff6c64d,0 0 25px #ffe29a}
+.physical-name-card{transition:left .45s cubic-bezier(.2,.8,.25,1),top .45s cubic-bezier(.2,.8,.25,1),box-shadow .18s}
+.physical-name-card.is-grabbed{transition:none}.physical-name-card.just-delivered{animation:card-received .65s ease-out}.physical-name-card.is-delivered{border-color:#4f7e62}
+.name-handoff{position:absolute;z-index:37;pointer-events:none;transform:translate(-50%,-50%);width:110px;height:70px;text-align:center;color:#3e7158}
+.handoff-seal{position:absolute;right:-12px;top:-17px;display:grid;place-items:center;background:#f7dd7b;border:2px solid #42694d;border-radius:50%;width:29px;height:29px;font-size:24px;animation:seal-received .4s ease-out}
+.handoff-note{position:absolute;left:50%;top:-63px;transform:translateX(-50%);width:max-content;max-width:240px;background:#fff4cc;padding:7px 12px;box-shadow:3px 4px #674c3c33;clip-path:polygon(0 5%,20% 0,38% 4%,58% 0,80% 4%,100% 0,98% 95%,70% 100%,47% 96%,25% 100%,1% 94%);font-size:20px;color:#345b46}
+.name-handoff>i{position:absolute;left:50%;top:50%;font-style:normal;color:#fff1a1;font-size:24px;animation:handoff-spark .9s var(--delay) ease-out both;--angle:0deg}
+@keyframes handoff-spark{from{opacity:0;transform:rotate(var(--angle)) translateX(0) scale(.3)}20%{opacity:1}to{opacity:0;transform:rotate(var(--angle)) translateX(90px) scale(1)}}
+@keyframes card-received{0%{scale:1.07}60%{scale:.94}100%{scale:1}}
+@keyframes seal-received{from{scale:1.8;opacity:0}to{scale:1;opacity:1}}
+@media(prefers-reduced-motion:reduce){.physical-name-card{transition:none}.physical-name-card.just-delivered,.name-handoff>i,.handoff-seal{animation:none}.name-handoff>i{display:none}}
+
+.room-stage[data-partner=professor] .name-handoff .handoff-note{left:100%;top:-18px;transform:none}
