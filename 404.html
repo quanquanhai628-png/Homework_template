@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기말과제</title></head>
+<body><h1>기말과제</h1><p><a href="/Homework_template/기말과제/기말과제.html">기말과제 열기</a></p>
+<script>
+const base='/Homework_template/';
+let path;try{path=decodeURIComponent(location.pathname.slice(base.length));}catch(_){path='';}
+let next='';
+if(path==='documentation.html') next='기말과제/기말과제.html';
+else if(path==='documentation.pdf') next='기말과제/기말과제.pdf';
+else if(path==='final-project'||path==='final-project/') next='기말과제/index.html';
+else if(path.startsWith('final-project/')) next='기말과제/'+path.slice('final-project/'.length);
+if(next) location.replace(base+next.split('/').map(encodeURIComponent).join('/')+location.search+location.hash);
+</script></body></html>
